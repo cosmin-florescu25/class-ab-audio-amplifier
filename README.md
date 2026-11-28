@@ -1,40 +1,40 @@
-# Amplificator Audio Clasa AB (4 Etaje)
+# Class AB Audio Amplifier (4 Stages)
 
-Un proiect complet de amplificator audio de putere in clasa AB: de la schema si simulare in LTspice, pana la montajul fizic testat pe breadboard si conectat la laptop.
-
----
-
-## Despre proiect
-
-Am vrut sa construiesc un amplificator audio functional folosind tranzistoare discrete si componente usor de gasit. Tot circuitul este gandit sa mearga pe o alimentare simpla de 5V (plus baterii pentru etajul de intrare) si sa duca un difuzor obisnuit de 8 ohmi.
-
-Semnalul vine direct din mufa jack a laptopului. Pentru ca semnalul nativ e stereo, am combinat canalele stanga/dreapta cu rezistente de 1k pentru a scoate un semnal mono curat inainte de amplificare.
+A complete Class AB audio power amplifier project: from schematic design and LTspice simulation to a physical build tested on a breadboard and driven from a laptop.
 
 ---
 
-## Cum functioneaza (cele 4 etaje)
+## About the project
 
-1. **Buffer / Repetor cu Amplificator Operational (LM358):**  
-   Are impedanta mare la intrare, deci protejeaza placa de sunet sau iesirea laptopului si preia semnalul fara sa-l incarce.
-2. **Preamplificator in Emitor Comun (2N2222):**  
-   Tranzistorul Q1 mareste amplitudinea semnalului (gain in tensiune in jur de -9) si il inverseaza. Condensatoarele de cuplaj blocheaza componenta continua ca sa treaca doar sunetul.
-3. **Driver si Polarizare / Bias:**  
-   Tranzistorul Q2 actioneaza ca sursa de curent, iar cele doua diode inseriate asigura o cadere de tensiune de aproximativ 1.2V - 1.35V. Asta tine tranzistoarele finale usor deschise si scapa complet de distorsiunile de cross-over.
-4. **Etajul final Push-Pull (2N2222 + 2N2907):**  
-   Lucrul pe rand: NPN-ul se ocupa de alternanta pozitiva a semnalului, iar PNP-ul de alternanta negativa. Ambele sunt in colector comun pentru a da curentul necesar difuzorului de 8 ohmi prin condensatorul de iesire de 220uF.
+I wanted to build a working audio amplifier using discrete transistors and easy-to-find components. The whole circuit is designed to run from a single 5 V supply (plus batteries for the input stage) and to drive a standard 8 Ω speaker.
+
+The signal comes straight from the laptop's headphone jack. Since the source is stereo, I combined the left and right channels through 1 kΩ resistors to get a clean mono signal before amplification.
 
 ---
 
-## Ce am invatat / Probleme practice rezolvate
+## How it works (the 4 stages)
 
-- **Firele de la casti:** Dupa ce am taiat cablul jack, nu aveam deloc semnal pentru ca firele aveau un strat protector de smalt; a trebuit sa le ard smaltul cu bricheta/cositor ca sa faca contact.
-- **Brum si zgomot de fundal:** Am redus bazaitul parazit adaugand condensatoare suplimentare de filtrare/decuplare (2x 104nF in paralel) direct spre masa.
-- **Punct static echilibrat:** In simularea DC (.op), tensiunea dintre emitoarele etajului final a iesit la ~2.34V, aproape de jumatatea alimentarii (Vcc/2), ceea ce permite semnalului sa oscileze simetric.
+1. **Op-amp buffer / voltage follower (LM358):**  
+   Its high input impedance protects the laptop's audio output and picks up the signal without loading it.
+2. **Common-emitter preamplifier (2N2222):**  
+   Transistor Q1 increases the signal amplitude (voltage gain of about −9) and inverts it. Coupling capacitors block the DC component so that only the audio signal passes through.
+3. **Driver and bias network:**  
+   Transistor Q2 acts as a current source, while two series diodes provide a voltage drop of about 1.2–1.35 V. This keeps the output transistors slightly conducting and minimises crossover distortion.
+4. **Push-pull output stage (2N2222 + 2N2907):**  
+   The two transistors work in turns: the NPN handles the positive half-cycle and the PNP the negative half-cycle. Both are in common-collector configuration to deliver the current needed by the 8 Ω speaker through the 220 µF output capacitor.
 
 ---
 
-## Fisiere in repo
+## What I learned / practical problems solved
 
-- `AmplificatorAudio.asc` – Schema completa pentru rulat direct in LTspice.
-- `Proiect.pdf` – Raportul original cu calcule, liste de preturi si grafice.
-- `assets/` – Poze cu montajul pe breadboard si capturi dupa osciloscop/simulari.
+- **Headphone cable wires:** After cutting the jack cable, there was no signal at all, because the wires were coated with an insulating enamel layer. I had to burn it off with a lighter and solder to get proper contact.
+- **Hum and background noise:** I reduced the parasitic hum by adding extra filtering/decoupling capacitors (2 × 100 nF in parallel) directly to ground.
+- **Balanced quiescent point:** In the DC operating-point simulation (`.op`), the voltage at the output stage's emitters came out at about 2.34 V, close to half the supply (Vcc/2), which allows the signal to swing symmetrically.
+
+---
+
+## Repository contents
+
+- `AmplificatorAudio.asc` – Full schematic, ready to run in LTspice.
+- `Proiect.pdf` – Original project report (in Romanian) with calculations, component costs and plots.
+- `assets/` – Photos of the breadboard build and oscilloscope/simulation captures.
