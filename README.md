@@ -1,40 +1,51 @@
-# Class AB Audio Amplifier (4 Stages)
+# Class AB Audio Amplifier
 
-A complete Class AB audio power amplifier project: from schematic design and LTspice simulation to a physical build tested on a breadboard and driven from a laptop.
+A four stage Class AB audio power amplifier, designed and simulated in LTspice, then built on a breadboard and driven from a laptop. The parts cost about 100 RON.
 
----
+![The full build: the LM358 buffer on the lower board, the gain and power stages on the upper one](Poze/1.jpeg)
+
+## Demo
+
+* [Demo 1](Video/demo1.mp4)
+* [Demo 2](Video/demo2.mp4)
 
 ## About the project
 
-I wanted to build a working audio amplifier using discrete transistors and easy-to-find components. The whole circuit is designed to run from a single 5 V supply (plus batteries for the input stage) and to drive a standard 8 Ω speaker.
+I wanted to build a working audio amplifier using discrete transistors and components that are easy to find. The circuit runs from a single 5 V supply, plus batteries for the input stage, and drives a standard 8 Ω speaker.
 
 The signal comes straight from the laptop's headphone jack. Since the source is stereo, I combined the left and right channels through 1 kΩ resistors to get a clean mono signal before amplification.
 
----
+## How it works
 
-## How it works (the 4 stages)
+1. **Buffer (LM358).** Its high input impedance picks up the signal without loading the laptop's audio output.
+2. **Preamplifier (2N2222, common emitter).** It inverts the signal and, together with the driver, provides the voltage gain. Coupling capacitors block the DC component, so only the audio passes through.
+3. **Driver and bias (2N2222 and two diodes).** Q2 acts as a current source. The two diodes keep the output transistors slightly on, which reduces crossover distortion.
+4. **Output stage (2N2222 and 2N2907, push pull).** The NPN handles the positive half cycle and the PNP the negative one. The speaker is driven through a 220 µF output capacitor.
 
-1. **Op-amp buffer / voltage follower (LM358):**  
-   Its high input impedance protects the laptop's audio output and picks up the signal without loading it.
-2. **Common-emitter preamplifier (2N2222):**  
-   Transistor Q1 increases the signal amplitude (voltage gain of about −9) and inverts it. Coupling capacitors block the DC component so that only the audio signal passes through.
-3. **Driver and bias network:**  
-   Transistor Q2 acts as a current source, while two series diodes provide a voltage drop of about 1.2–1.35 V. This keeps the output transistors slightly conducting and minimises crossover distortion.
-4. **Push-pull output stage (2N2222 + 2N2907):**  
-   The two transistors work in turns: the NPN handles the positive half-cycle and the PNP the negative half-cycle. Both are in common-collector configuration to deliver the current needed by the 8 Ω speaker through the 220 µF output capacitor.
+![The gain and power stages up close](Poze/4.jpeg)
 
----
+## Simulation results
 
-## What I learned / practical problems solved
+| Check | Result |
+| --- | --- |
+| Voltage at the output node | 2.34 V, close to half of the 5 V supply, so the signal can swing symmetrically |
+| Voltage between the bases of the output transistors | 1.35 V, enough to keep both slightly on |
+| AC input levels tested | 0.01, 0.05, 0.10 and 0.20 V at 1 kHz |
 
-- **Headphone cable wires:** After cutting the jack cable, there was no signal at all, because the wires were coated with an insulating enamel layer. I had to burn it off with a lighter and solder to get proper contact.
-- **Hum and background noise:** I reduced the parasitic hum by adding extra filtering/decoupling capacitors (2 × 100 nF in parallel) directly to ground.
-- **Balanced quiescent point:** In the DC operating-point simulation (`.op`), the voltage at the output stage's emitters came out at about 2.34 V, close to half the supply (Vcc/2), which allows the signal to swing symmetrically.
+The plots are in `Project.pdf`.
 
----
+## Problems I solved
 
-## Repository contents
+* **No signal at all.** After I cut the headphone cable, nothing came through, because the wires were coated with an insulating enamel layer. I burned it off with a lighter and soldered the wires.
+* **Background hum.** I reduced it by adding two 100 nF ceramic capacitors in parallel, straight to ground.
 
-- `AmplificatorAudio.asc` – Full schematic, ready to run in LTspice.
-- `Proiect.pdf` – Original project report (in Romanian) with calculations, component costs and plots.
-- `assets/` – Photos of the breadboard build and oscilloscope/simulation captures.
+## What happens when a part degrades
+
+For every stage, the report also describes the effect of a degraded component. For example, worn bias diodes bring the crossover distortion back, and a degraded output capacitor loses the bass.
+
+## Files
+
+* `AudioAmplifier.asc`: the full schematic, ready to run in LTspice
+* `Project.pdf`: the full report, with the bill of materials and the simulations
+* `Poze/`: photos of the breadboard build
+* `Video/`: demo clips
